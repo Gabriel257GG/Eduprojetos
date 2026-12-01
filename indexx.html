@@ -1,0 +1,1939 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduProjetos | Área do Aluno</title>
+<style>
+:root {
+    --azul: #2563eb;
+    --azul-hover: #1d4ed8;
+    --azul-escuro: #1e3a8a;
+    --azul-claro: #eff6ff;
+    --azul-borda: #bfdbfe;
+    --verde: #059669;
+    --verde-claro: #ecfdf5;
+    --amarelo: #d97706;
+    --amarelo-claro: #fffbeb;
+    --vermelho: #dc2626;
+    --vermelho-claro: #fef2f2;
+    --roxo: #7c3aed;
+    --roxo-claro: #f5f3ff;
+    --fundo: #f1f5f9;
+    --branco: #ffffff;
+    --texto: #0f172a;
+    --texto-sec: #475569;
+    --cinza: #64748b;
+    --borda: #e2e8f0;
+    --sombra-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --sombra: 0 4px 12px rgba(15, 23, 42, 0.06);
+    --sombra-lg: 0 20px 40px rgba(15, 23, 42, 0.16);
+    --radius: 12px;
+    --radius-sm: 8px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background: var(--fundo);
+    color: var(--texto);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ================= TELA DE LOGIN ================= */
+.login-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #eff6ff 0%, #f1f5f9 55%, #dbeafe 100%);
+}
+
+.login-card {
+    background: var(--branco);
+    width: 100%;
+    max-width: 420px;
+    padding: 34px 30px;
+    border-radius: 16px;
+    border: 1px solid var(--borda);
+    box-shadow: var(--sombra-lg);
+}
+
+.login-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 26px;
+}
+
+.login-brand .logo-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    margin-bottom: 12px;
+}
+
+.login-brand h1 {
+    font-size: 22px;
+    color: var(--azul-escuro);
+    font-weight: 700;
+}
+
+.login-brand p {
+    font-size: 13px;
+    color: var(--cinza);
+    margin-top: 2px;
+}
+
+.campo {
+    margin-bottom: 15px;
+}
+
+.campo label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--texto-sec);
+    margin-bottom: 6px;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid var(--borda);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    outline: none;
+    background: var(--branco);
+    color: var(--texto);
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.campo textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+    border-color: var(--azul);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.login-erro {
+    display: none;
+    background: var(--vermelho-claro);
+    color: var(--vermelho);
+    border: 1px solid #fecaca;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.login-dica {
+    margin-top: 18px;
+    padding: 12px;
+    background: #f8fafc;
+    border: 1px solid var(--borda);
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    color: var(--cinza);
+    line-height: 1.5;
+}
+
+/* ================= APP CONTAINER ================= */
+.app-container {
+    display: none;
+}
+
+header {
+    background: var(--branco);
+    height: 70px;
+    padding: 0 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--borda);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+}
+
+.header-esq {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.btn-menu-mobile {
+    display: none;
+    background: var(--fundo);
+    border: 1px solid var(--borda);
+    width: 38px;
+    height: 38px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    color: var(--texto);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    background: linear-gradient(135deg, var(--azul), var(--azul-escuro));
+    color: var(--branco);
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+}
+
+.logo h1 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--azul-escuro);
+}
+
+.logo p {
+    font-size: 12px;
+    color: var(--cinza);
+}
+
+.header-dir {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.usuario {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.usuario-texto {
+    text-align: right;
+}
+
+.usuario-texto strong {
+    display: block;
+    font-size: 13px;
+    color: var(--texto);
+}
+
+.usuario-texto span {
+    font-size: 11px;
+    color: var(--cinza);
+}
+
+.avatar {
+    background: var(--azul-claro);
+    color: var(--azul);
+    border: 1px solid var(--azul-borda);
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+/* LAYOUT */
+.layout {
+    display: flex;
+    min-height: calc(100vh - 70px);
+}
+
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    z-index: 35;
+}
+
+aside {
+    width: 250px;
+    background: var(--branco);
+    padding: 20px 14px;
+    border-right: 1px solid var(--borda);
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.menu-titulo {
+    font-size: 11px;
+    color: #94a3b8;
+    font-weight: 700;
+    margin: 10px 12px 6px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+.menu-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 11px 13px;
+    border: none;
+    background: transparent;
+    color: var(--texto-sec);
+    text-align: left;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.18s ease;
+}
+
+.menu-item svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    opacity: 0.8;
+}
+
+.menu-item:hover {
+    background: var(--fundo);
+    color: var(--texto);
+}
+
+.menu-item.ativo {
+    background: var(--azul-claro);
+    color: var(--azul);
+    font-weight: 600;
+}
+
+.menu-item.ativo svg {
+    opacity: 1;
+}
+
+.badge-menu {
+    margin-left: auto;
+    background: var(--fundo);
+    color: var(--cinza);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 99px;
+}
+
+.menu-item.ativo .badge-menu {
+    background: var(--branco);
+    color: var(--azul);
+}
+
+.menu-sair {
+    margin-top: auto;
+    color: var(--vermelho);
+}
+
+.menu-sair:hover {
+    background: var(--vermelho-claro);
+    color: var(--vermelho);
+}
+
+main {
+    flex: 1;
+    padding: 26px 30px;
+    min-width: 0;
+    max-width: 1350px;
+}
+
+.secao-view {
+    display: none;
+    animation: fadeIn 0.2s ease;
+}
+
+.secao-view.ativa {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* BANNER */
+.boas-vindas {
+    background: linear-gradient(120deg, #1e3a8a 0%, #2563eb 65%, #3b82f6 100%);
+    padding: 26px 28px;
+    color: var(--branco);
+    border-radius: var(--radius);
+    margin-bottom: 24px;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.18);
+}
+
+.boas-vindas h2 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.boas-vindas p {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* INDICADORES */
+.indicadores {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.card {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--sombra-sm);
+}
+
+.card-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--texto-sec);
+}
+
+.card-icone {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+}
+
+.card h3 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-top: 12px;
+    color: var(--texto);
+    word-break: break-word;
+}
+
+.card p {
+    color: var(--cinza);
+    font-size: 12px;
+    margin-top: 3px;
+}
+
+/* PAINÉIS E CARDS DE CONTEÚDO */
+.painel {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: var(--radius);
+    padding: 22px;
+    margin-bottom: 22px;
+    box-shadow: var(--sombra-sm);
+}
+
+.painel-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+
+.painel-cabecalho h2 {
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.painel-cabecalho p {
+    font-size: 13px;
+    color: var(--cinza);
+    margin-top: 2px;
+}
+
+/* CARDS DE PROJETOS */
+.grid-projetos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 18px;
+}
+
+.projeto-card {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: var(--radius);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.projeto-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--sombra);
+}
+
+.projeto-card-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.projeto-card h3 {
+    font-size: 16px;
+    color: var(--azul-escuro);
+}
+
+.projeto-desc {
+    font-size: 13px;
+    color: var(--texto-sec);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.projeto-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    background: #f8fafc;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+}
+
+.projeto-meta strong {
+    display: block;
+    color: var(--cinza);
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+.projeto-acoes {
+    display: flex;
+    gap: 8px;
+    margin-top: auto;
+    flex-wrap: wrap;
+}
+
+.projeto-acoes .btn {
+    flex: 1;
+}
+
+/* STATUS */
+.status {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 99px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.status-Rascunho { background: #f1f5f9; color: #475569; }
+.status-Em-andamento { background: #dbeafe; color: #1d4ed8; }
+.status-Em-revisão { background: #fef3c7; color: #b45309; }
+.status-Concluído { background: #d1fae5; color: #047857; }
+.status-Cancelado { background: #fee2e2; color: #b91c1c; }
+
+/* STATUS DE ENTREGA */
+.status-Entregue { background: #dbeafe; color: #1d4ed8; }
+.status-Em-análise { background: #fef3c7; color: #b45309; }
+.status-Aprovado { background: #d1fae5; color: #047857; }
+.status-Rejeitado { background: #fee2e2; color: #b91c1c; }
+
+.entrega-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 11px;
+    border-radius: var(--radius-sm);
+    background: #f8fafc;
+    border: 1px solid var(--borda);
+    font-size: 12px;
+}
+
+.preview-arquivo {
+    margin-top: 8px;
+    padding: 12px;
+    border: 1px dashed var(--azul-borda);
+    border-radius: var(--radius-sm);
+    background: var(--azul-claro);
+    font-size: 13px;
+    color: var(--azul-escuro);
+}
+
+.preview-arquivo img {
+    max-width: 100%;
+    max-height: 180px;
+    border-radius: 6px;
+    margin-top: 8px;
+    display: block;
+}
+
+.arquivo-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--azul);
+    font-weight: 600;
+    font-size: 12px;
+    cursor: pointer;
+    background: var(--azul-claro);
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--azul-borda);
+}
+
+.arquivo-link:hover {
+    background: #dbeafe;
+}
+
+/* ACOMPANHAMENTO (ETAPAS) */
+.etapas {
+    display: flex;
+    gap: 8px;
+    margin: 14px 0;
+    flex-wrap: wrap;
+}
+
+.etapa {
+    flex: 1;
+    min-width: 110px;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--borda);
+    background: #f8fafc;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--cinza);
+    text-align: center;
+}
+
+.etapa.concluida {
+    background: var(--verde-claro);
+    border-color: #a7f3d0;
+    color: var(--verde);
+}
+
+.etapa.atual {
+    background: var(--azul-claro);
+    border-color: var(--azul-borda);
+    color: var(--azul);
+}
+
+.etapa.cancelada {
+    background: var(--vermelho-claro);
+    border-color: #fecaca;
+    color: var(--vermelho);
+}
+
+.historico-item {
+    border-left: 3px solid var(--azul);
+    padding: 6px 0 6px 14px;
+    margin: 10px 0;
+    font-size: 13px;
+}
+
+.historico-item small {
+    display: block;
+    color: var(--cinza);
+    font-size: 11px;
+    margin-top: 2px;
+}
+
+/* EQUIPE */
+.membro-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    border: 1px solid var(--borda);
+    border-radius: var(--radius-sm);
+    margin-bottom: 10px;
+    background: #fafcff;
+}
+
+.membro-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.tag-lider {
+    background: var(--amarelo-claro);
+    color: var(--amarelo);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 99px;
+}
+
+.tag-voce {
+    background: var(--azul-claro);
+    color: var(--azul);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 99px;
+}
+
+/* AVISOS */
+.aviso-card {
+    border: 1px solid var(--borda);
+    border-left: 4px solid var(--azul);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    background: var(--branco);
+}
+
+.aviso-card.alerta {
+    border-left-color: var(--amarelo);
+    background: #fffdf5;
+}
+
+.aviso-card.urgente {
+    border-left-color: var(--vermelho);
+    background: #fff8f8;
+}
+
+.aviso-card.sucesso {
+    border-left-color: var(--verde);
+    background: #f4fdf9;
+}
+
+.aviso-card h4 {
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.aviso-card p {
+    font-size: 13px;
+    color: var(--texto-sec);
+}
+
+.aviso-card small {
+    display: block;
+    margin-top: 6px;
+    font-size: 11px;
+    color: var(--cinza);
+}
+
+/* BOTÕES */
+.btn {
+    border: none;
+    padding: 10px 16px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    transition: all 0.18s ease;
+}
+
+.btn-azul {
+    background: var(--azul);
+    color: var(--branco);
+}
+
+.btn-azul:hover {
+    background: var(--azul-hover);
+}
+
+.btn-cinza {
+    background: var(--fundo);
+    color: var(--texto-sec);
+    border: 1px solid var(--borda);
+}
+
+.btn-cinza:hover {
+    background: #e2e8f0;
+}
+
+.btn-full {
+    width: 100%;
+}
+
+.vazio {
+    text-align: center;
+    padding: 32px 16px;
+    color: var(--cinza);
+    font-size: 13px;
+}
+
+/* MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(2px);
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+    z-index: 50;
+}
+
+.modal.aberto {
+    display: flex;
+}
+
+.modal-conteudo {
+    background: var(--branco);
+    width: 560px;
+    max-width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 26px;
+    border-radius: 16px;
+    box-shadow: var(--sombra-lg);
+}
+
+.modal-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--borda);
+}
+
+.fechar {
+    border: none;
+    background: var(--fundo);
+    color: var(--texto-sec);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.modal-acoes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 18px;
+    padding-top: 12px;
+    border-top: 1px solid var(--borda);
+}
+
+.detalhe-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.detalhe-box {
+    background: #f8fafc;
+    border: 1px solid var(--borda);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    font-size: 13px;
+}
+
+.detalhe-box strong {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    color: var(--cinza);
+    margin-bottom: 3px;
+}
+
+/* TOAST */
+.toast-container {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 80;
+}
+
+.toast {
+    background: var(--texto);
+    color: var(--branco);
+    padding: 12px 18px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: var(--sombra-lg);
+    animation: fadeIn 0.2s ease;
+    max-width: 350px;
+}
+
+.toast.sucesso { background: var(--verde); }
+.toast.erro { background: var(--vermelho); }
+.toast.info { background: var(--azul); }
+
+/* RESPONSIVIDADE */
+@media (max-width: 1050px) {
+    .indicadores { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 820px) {
+    .btn-menu-mobile { display: inline-flex; }
+    aside {
+        position: fixed;
+        top: 70px;
+        left: -265px;
+        bottom: 0;
+        z-index: 40;
+        transition: left 0.25s ease;
+        box-shadow: var(--sombra-lg);
+    }
+    aside.aberto { left: 0; }
+    .sidebar-overlay.ativo { display: block; }
+    main { padding: 18px 16px; }
+    header { padding: 0 16px; }
+    .usuario-texto { display: none; }
+    .detalhe-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+    .indicadores { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ================= TELA DE LOGIN ================= -->
+<div id="telaLogin" class="login-wrapper">
+    <div class="login-card">
+        <div class="login-brand">
+            <div class="logo-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </div>
+            <h1>EduProjetos</h1>
+            <p>Área do Aluno • Acesso exclusivo</p>
+        </div>
+
+        <div id="loginErro" class="login-erro"></div>
+
+        <form onsubmit="realizarLogin(event)">
+            <div class="campo">
+                <label for="loginIdentificador">Nome completo ou Matrícula</label>
+                <input id="loginIdentificador" type="text" placeholder="Digite seu nome ou matrícula" required>
+            </div>
+
+            <div class="campo">
+                <label for="loginSenha">Senha</label>
+                <input id="loginSenha" type="password" placeholder="Digite sua senha" required>
+            </div>
+
+            <button type="submit" class="btn btn-azul btn-full">Entrar no portal</button>
+        </form>
+
+        <div class="login-dica">
+            <strong>Como acessar:</strong> utilize o <strong>nome</strong> ou a <strong>matrícula</strong> cadastrados pelo professor no painel administrativo. A senha padrão inicial é a sua própria <strong>matrícula</strong> ou <strong>1234</strong>.
+        </div>
+    </div>
+</div>
+
+<!-- ================= ÁREA DO ALUNO ================= -->
+<div id="appContainer" class="app-container">
+    <header>
+        <div class="header-esq">
+            <button class="btn-menu-mobile" onclick="toggleMenuMobile()" aria-label="Menu">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                </div>
+                <div>
+                    <h1>EduProjetos</h1>
+                    <p>Área do Aluno</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="header-dir">
+            <div class="usuario">
+                <div class="usuario-texto">
+                    <strong id="headerNomeAluno">Aluno</strong>
+                    <span id="headerMatriculaAluno">Matrícula</span>
+                </div>
+                <div class="avatar" id="headerAvatar">AL</div>
+            </div>
+        </div>
+    </header>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleMenuMobile(false)"></div>
+
+    <div class="layout">
+        <aside id="sidebar">
+            <p class="menu-titulo">Meu Portal</p>
+
+            <button class="menu-item ativo" data-view="inicio" onclick="navegar('inicio')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+                Painel inicial
+            </button>
+
+            <button class="menu-item" data-view="projetos" onclick="navegar('projetos')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                Meus projetos
+                <span class="badge-menu" id="badgeMeusProjetos">0</span>
+            </button>
+
+            <button class="menu-item" data-view="acompanhamento" onclick="navegar('acompanhamento')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                Acompanhamento
+            </button>
+
+            <button class="menu-item" data-view="equipe" onclick="navegar('equipe')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                Minha equipe
+            </button>
+
+            <button class="menu-item" data-view="avisos" onclick="navegar('avisos')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                Avisos
+                <span class="badge-menu" id="badgeAvisos">0</span>
+            </button>
+
+            <button class="menu-item menu-sair" onclick="sair()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                Sair da conta
+            </button>
+        </aside>
+
+        <main>
+            <!-- VIEW: INÍCIO -->
+            <section id="view-inicio" class="secao-view ativa">
+                <div class="boas-vindas">
+                    <h2 id="boasVindasTitulo">Olá!</h2>
+                    <p>Acompanhe seus projetos, prazos, equipe e orientações dos professores.</p>
+                </div>
+
+                <div class="indicadores">
+                    <div class="card">
+                        <div class="card-topo">
+                            <span>Meus projetos</span>
+                            <div class="card-icone" style="background:var(--azul-claro);color:var(--azul)">
+                                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                            </div>
+                        </div>
+                        <h3 id="kpiProjetos">0</h3>
+                        <p>Projetos em que participa</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-topo">
+                            <span>Minha equipe</span>
+                            <div class="card-icone" style="background:var(--amarelo-claro);color:var(--amarelo)">
+                                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                            </div>
+                        </div>
+                        <h3 id="kpiEquipe" style="font-size:16px">—</h3>
+                        <p>Equipe vinculada</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-topo">
+                            <span>Orientador</span>
+                            <div class="card-icone" style="background:var(--roxo-claro);color:var(--roxo)">
+                                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 14l9-5-9-5-9 5 9 5z"/></svg>
+                            </div>
+                        </div>
+                        <h3 id="kpiOrientador" style="font-size:16px">—</h3>
+                        <p>Professor responsável</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-topo">
+                            <span>Status atual</span>
+                            <div class="card-icone" style="background:var(--verde-claro);color:var(--verde)">
+                                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            </div>
+                        </div>
+                        <h3 id="kpiStatus" style="font-size:16px">—</h3>
+                        <p>Resumo dos seus projetos</p>
+                    </div>
+                </div>
+
+                <div class="painel">
+                    <div class="painel-cabecalho">
+                        <div>
+                            <h2>Resumo dos meus projetos</h2>
+                            <p>Visão rápida do andamento atual e entregas</p>
+                        </div>
+                        <button class="btn btn-cinza" onclick="navegar('projetos')">Ver todos</button>
+                    </div>
+                    <div id="resumoInicioProjetos" class="grid-projetos"></div>
+                </div>
+            </section>
+
+            <!-- VIEW: MEUS PROJETOS -->
+            <section id="view-projetos" class="secao-view">
+                <div class="painel">
+                    <div class="painel-cabecalho">
+                        <div>
+                            <h2>Meus projetos</h2>
+                            <p>Projetos escolares vinculados à sua equipe.</p>
+                        </div>
+                        <button class="btn btn-azul" onclick="abrirModalEntrega()">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                            Entregar Projeto
+                        </button>
+                    </div>
+                    <div id="listaMeusProjetos" class="grid-projetos"></div>
+                </div>
+            </section>
+
+            <!-- VIEW: ACOMPANHAMENTO -->
+            <section id="view-acompanhamento" class="secao-view">
+                <div class="painel">
+                    <div class="painel-cabecalho">
+                        <div>
+                            <h2>Acompanhamento e histórico</h2>
+                            <p>Etapas atuais, datas importantes e registro completo de atualizações.</p>
+                        </div>
+                    </div>
+                    <div id="listaAcompanhamento"></div>
+                </div>
+            </section>
+
+            <!-- VIEW: MINHA EQUIPE -->
+            <section id="view-equipe" class="secao-view">
+                <div class="painel">
+                    <div class="painel-cabecalho">
+                        <div>
+                            <h2>Minha equipe</h2>
+                            <p>Colegas integrantes e professor orientador.</p>
+                        </div>
+                    </div>
+                    <div id="conteudoEquipe"></div>
+                </div>
+            </section>
+
+            <!-- VIEW: AVISOS -->
+            <section id="view-avisos" class="secao-view">
+                <div class="painel">
+                    <div class="painel-cabecalho">
+                        <div>
+                            <h2>Avisos e orientações</h2>
+                            <p>Comunicados dos professores, prazos próximos e atualizações dos seus projetos.</p>
+                        </div>
+                    </div>
+                    <div id="listaAvisos"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+
+<!-- MODAL PRINCIPAL -->
+<div class="modal" id="modal">
+    <div class="modal-conteudo">
+        <div id="modalCorpo"></div>
+    </div>
+</div>
+
+<!-- CONTAINER DE TOASTS -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+// ==========================================
+// 1. LEITURA SEGURA DOS DADOS COMPARTILHADOS
+// ==========================================
+
+function carregarStorage(chave) {
+    try {
+        const bruto = localStorage.getItem(chave);
+        const parsed = bruto ? JSON.parse(bruto) : [];
+        return Array.isArray(parsed) ? parsed : [];
+    } catch {
+        return [];
+    }
+}
+
+let alunoLogado = null;
+let arquivoSelecionadoTemp = null;
+
+function obterDadosSistema() {
+    return {
+        projetos: carregarStorage("projetos"),
+        alunos: carregarStorage("alunos"),
+        equipes: carregarStorage("equipes"),
+        orientadores: carregarStorage("orientadores"),
+        avisosProfessores: carregarStorage("avisos"),
+        entregas: carregarStorage("entregas")
+    };
+}
+
+function escapar(texto) {
+    return String(texto ?? "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[c]);
+}
+
+function formatarData(data) {
+    if (!data) return "Não informada";
+    const p = data.split("-");
+    return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : data;
+}
+
+function formatarTamanho(bytes) {
+    if (!bytes) return "";
+    if (bytes < 1024) return `${bytes} B`;
+    if (bytes < 1048576) return `${(bytes / 1024).toFixed(1)} KB`;
+    return `${(bytes / 1048576).toFixed(2)} MB`;
+}
+
+function diasAtePrazo(dataStr) {
+    if (!dataStr) return null;
+    const hoje = new Date();
+    hoje.setHours(0, 0, 0, 0);
+    const [a, m, d] = dataStr.split("-").map(Number);
+    if (!a || !m || !d) return null;
+    return Math.round((new Date(a, m - 1, d) - hoje) / 86400000);
+}
+
+function iniciais(nome) {
+    const partes = String(nome || "AL").trim().split(/\s+/);
+    return ((partes[0]?.[0] || "") + (partes[1]?.[0] || partes[0]?.[1] || "")).toUpperCase();
+}
+
+function mostrarToast(mensagem, tipo = "sucesso") {
+    const container = document.getElementById("toastContainer");
+    const toast = document.createElement("div");
+    toast.className = `toast ${tipo}`;
+    toast.textContent = mensagem;
+    container.appendChild(toast);
+    setTimeout(() => toast.remove(), 3500);
+}
+
+// Mapeia status salvo no storage (compatível com painel do professor) para exibição ao aluno
+function normalizarStatusEntrega(status) {
+    const s = String(status || "Pendente").trim();
+    if (s === "Pendente" || s === "Entregue") return "Entregue";
+    if (s === "Em análise") return "Em análise";
+    if (s === "Aprovada" || s === "Aprovado") return "Aprovado";
+    if (s === "Rejeitada" || s === "Rejeitado") return "Rejeitado";
+    return "Entregue";
+}
+
+function obterEntregasProjeto(projetoId, entregasLista) {
+    return (entregasLista || [])
+        .filter(e => String(e.projetoId) === String(projetoId))
+        .sort((a, b) => Number(b.versao || 1) - Number(a.versao || 1));
+}
+
+// ==========================================
+// 2. AUTENTICAÇÃO DO ALUNO
+// ==========================================
+
+function realizarLogin(event) {
+    event.preventDefault();
+    const identificador = document.getElementById("loginIdentificador").value.trim().toLowerCase();
+    const senha = document.getElementById("loginSenha").value.trim();
+    const erroBox = document.getElementById("loginErro");
+
+    const { alunos } = obterDadosSistema();
+
+    if (!alunos.length) {
+        erroBox.textContent = "Nenhum aluno encontrado. Peça ao professor para cadastrar você no painel administrativo.";
+        erroBox.style.display = "block";
+        return;
+    }
+
+    const encontrado = alunos.find(a =>
+        (a.nome && a.nome.toLowerCase() === identificador) ||
+        (a.matricula && String(a.matricula).toLowerCase() === identificador)
+    );
+
+    if (!encontrado) {
+        erroBox.textContent = "Aluno não encontrado. Verifique seu nome ou número de matrícula.";
+        erroBox.style.display = "block";
+        return;
+    }
+
+    const senhaEsperada = encontrado.senha || encontrado.matricula || "1234";
+    if (senha !== String(senhaEsperada) && senha !== "1234") {
+        erroBox.textContent = "Senha incorreta. Tente sua matrícula ou a senha padrão 1234.";
+        erroBox.style.display = "block";
+        return;
+    }
+
+    erroBox.style.display = "none";
+    alunoLogado = encontrado;
+    sessionStorage.setItem("eduprojetos_aluno_id", String(encontrado.id));
+    iniciarAreaAluno();
+}
+
+function sair() {
+    alunoLogado = null;
+    sessionStorage.removeItem("eduprojetos_aluno_id");
+    document.getElementById("appContainer").style.display = "none";
+    document.getElementById("telaLogin").style.display = "flex";
+    document.getElementById("loginSenha").value = "";
+}
+
+function verificarSessao() {
+    const salvoId = sessionStorage.getItem("eduprojetos_aluno_id");
+    if (!salvoId) return;
+    const { alunos } = obterDadosSistema();
+    const encontrado = alunos.find(a => String(a.id) === String(salvoId));
+    if (encontrado) {
+        alunoLogado = encontrado;
+        iniciarAreaAluno();
+    }
+}
+
+// ==========================================
+// 3. NAVEGAÇÃO, MODAL E ENTREGAS
+// ==========================================
+
+function navegar(view) {
+    document.querySelectorAll(".secao-view").forEach(s => s.classList.remove("ativa"));
+    document.getElementById(`view-${view}`).classList.add("ativa");
+    document.querySelectorAll(".menu-item[data-view]").forEach(btn => {
+        btn.classList.toggle("ativo", btn.dataset.view === view);
+    });
+    toggleMenuMobile(false);
+}
+
+function toggleMenuMobile(forcar) {
+    const sidebar = document.getElementById("sidebar");
+    const overlay = document.getElementById("sidebarOverlay");
+    const abrir = typeof forcar === "boolean" ? forcar : !sidebar.classList.contains("aberto");
+    sidebar.classList.toggle("aberto", abrir);
+    overlay.classList.toggle("ativo", abrir);
+}
+
+function baixarArquivoEntrega(entregaId) {
+    const { entregas } = obterDadosSistema();
+    const ent = entregas.find(e => String(e.id) === String(entregaId));
+    if (!ent || !ent.arquivoConteudo) {
+        mostrarToast("Arquivo indisponível.", "erro");
+        return;
+    }
+    const link = document.createElement("a");
+    link.href = ent.arquivoConteudo;
+    link.download = ent.arquivoNome || "arquivo-projeto";
+    link.target = "_blank";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+}
+
+function abrirModalEntrega(projetoIdPre = "") {
+    const ctx = obterDadosDoAluno();
+    if (!ctx.meusProjetos.length) {
+        mostrarToast("Você não possui projetos vinculados para entregar.", "info");
+        return;
+    }
+
+    arquivoSelecionadoTemp = null;
+
+    document.getElementById("modalCorpo").innerHTML = `
+        <div class="modal-topo">
+            <h2>Entregar Projeto</h2>
+            <button class="fechar" onclick="fecharModal()">×</button>
+        </div>
+
+        <form onsubmit="enviarEntregaProjeto(event)">
+            <div class="campo">
+                <label for="entregaProjetoId">Selecione o projeto *</label>
+                <select id="entregaProjetoId" required>
+                    ${ctx.meusProjetos.map(p => `
+                        <option value="${escapar(p.id)}" ${String(p.id) === String(projetoIdPre) ? "selected" : ""}>
+                            ${escapar(p.titulo)} (${escapar(p.status)})
+                        </option>
+                    `).join("")}
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="entregaArquivo">Anexar arquivo do trabalho *</label>
+                <input type="file" id="entregaArquivo" onchange="previsualizarArquivo(event)" required>
+                <div id="previewArquivoBox" style="display:none" class="preview-arquivo"></div>
+            </div>
+
+            <div class="campo">
+                <label for="entregaObservacao">Observação ou descrição (opcional)</label>
+                <textarea id="entregaObservacao" placeholder="Descreva o que foi desenvolvido ou corrigido nesta versão..."></textarea>
+            </div>
+
+            <div class="modal-acoes">
+                <button type="button" class="btn btn-cinza" onclick="fecharModal()">Cancelar</button>
+                <button type="submit" class="btn btn-azul">Enviar Projeto</button>
+            </div>
+        </form>
+    `;
+
+    document.getElementById("modal").classList.add("aberto");
+}
+
+function previsualizarArquivo(event) {
+    const file = event.target.files[0];
+    const box = document.getElementById("previewArquivoBox");
+
+    if (!file) {
+        arquivoSelecionadoTemp = null;
+        box.style.display = "none";
+        return;
+    }
+
+    // Limite seguro para armazenamento em localStorage (~3MB)
+    if (file.size > 3 * 1024 * 1024) {
+        mostrarToast("O arquivo excede o limite de 3 MB para envio local.", "erro");
+        event.target.value = "";
+        arquivoSelecionadoTemp = null;
+        box.style.display = "none";
+        return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = () => {
+        arquivoSelecionadoTemp = {
+            nome: file.name,
+            tipo: file.type,
+            tamanho: file.size,
+            conteudo: reader.result
+        };
+
+        const ehImagem = file.type.startsWith("image/");
+        box.innerHTML = `
+            <div><strong>Arquivo selecionado:</strong> ${escapar(file.name)}</div>
+            <div style="font-size:12px;color:var(--cinza)">Tamanho: ${formatarTamanho(file.size)} • Tipo: ${escapar(file.type || "Documento")}</div>
+            ${ehImagem ? `<img src="${reader.result}" alt="Pré-visualização do arquivo">` : ""}
+        `;
+        box.style.display = "block";
+    };
+    reader.readAsDataURL(file);
+}
+
+function enviarEntregaProjeto(event) {
+    event.preventDefault();
+    const projetoId = document.getElementById("entregaProjetoId").value;
+    const observacao = document.getElementById("entregaObservacao").value.trim();
+
+    if (!arquivoSelecionadoTemp) {
+        mostrarToast("Selecione um arquivo antes de enviar.", "erro");
+        return;
+    }
+
+    const dados = obterDadosSistema();
+    const projeto = dados.projetos.find(p => String(p.id) === String(projetoId));
+    if (!projeto) {
+        mostrarToast("Projeto não encontrado.", "erro");
+        return;
+    }
+
+    const equipe = dados.equipes.find(e => String(e.id) === String(projeto.equipe));
+    const entregasAnteriores = obterEntregasProjeto(projeto.id, dados.entregas);
+    const proximaVersao = entregasAnteriores.length
+        ? Math.max(...entregasAnteriores.map(e => Number(e.versao || 1))) + 1
+        : 1;
+
+    const novaEntrega = {
+        id: Date.now(),
+        projetoId: projeto.id,
+        projetoTitulo: projeto.titulo,
+        equipeId: equipe ? equipe.id : projeto.equipe,
+        equipeNome: equipe ? equipe.nome : "Não definida",
+        alunoId: alunoLogado.id,
+        enviadoPor: alunoLogado.nome,
+        dataEnvio: new Date().toLocaleString("pt-BR"),
+        arquivoNome: arquivoSelecionadoTemp.nome,
+        arquivoTipo: arquivoSelecionadoTemp.tipo,
+        arquivoTamanho: arquivoSelecionadoTemp.tamanho,
+        arquivoConteudo: arquivoSelecionadoTemp.conteudo,
+        observacao,
+        versao: proximaVersao,
+        status: "Pendente",
+        dataAvaliacao: "",
+        motivoRejeicao: "",
+        orientacoes: ""
+    };
+
+    try {
+        dados.entregas.push(novaEntrega);
+        localStorage.setItem("entregas", JSON.stringify(dados.entregas));
+    } catch {
+        mostrarToast("Espaço de armazenamento local cheio. Envie um arquivo menor.", "erro");
+        return;
+    }
+
+    arquivoSelecionadoTemp = null;
+    fecharModal();
+    renderizarTudo();
+    mostrarToast(`Projeto "${projeto.titulo}" (v${proximaVersao}) entregue com sucesso!`);
+}
+
+function abrirDetalhesProjeto(id) {
+    const { projetos, equipes, alunos, entregas } = obterDadosSistema();
+    const p = projetos.find(item => item.id === id);
+    if (!p) return;
+
+    const equipe = equipes.find(e => String(e.id) === String(p.equipe));
+    const membros = equipe
+        ? equipe.alunos.map(aid => alunos.find(a => a.id === aid)?.nome).filter(Boolean)
+        : [];
+
+    const entregasProj = obterEntregasProjeto(p.id, entregas);
+    const ultimaEntrega = entregasProj[0] || null;
+    const statusEntrega = ultimaEntrega ? normalizarStatusEntrega(ultimaEntrega.status) : null;
+
+    document.getElementById("modalCorpo").innerHTML = `
+        <div class="modal-topo">
+            <h2>Detalhes do projeto</h2>
+            <button class="fechar" onclick="fecharModal()">×</button>
+        </div>
+        <h3 style="color:var(--azul-escuro);margin-bottom:14px">${escapar(p.titulo)}</h3>
+        <div class="detalhe-grid">
+            <div class="detalhe-box"><strong>Status do projeto</strong><span class="status status-${p.status.replace(/\s+/g, "-")}">${escapar(p.status)}</span></div>
+            <div class="detalhe-box"><strong>Área</strong>${escapar(p.area)}</div>
+            <div class="detalhe-box"><strong>Orientador</strong>${escapar(p.orientador || "Não atribuído")}</div>
+            <div class="detalhe-box"><strong>Prazo de entrega</strong>${formatarData(p.dataPrevista)}</div>
+            <div class="detalhe-box"><strong>Data de início</strong>${formatarData(p.inicio)}</div>
+            <div class="detalhe-box"><strong>Equipe</strong>${equipe ? escapar(equipe.nome) : "Não definida"}</div>
+        </div>
+        <div class="detalhe-box" style="margin-bottom:12px">
+            <strong>Integrantes da equipe</strong>
+            ${membros.length ? membros.map(escapar).join(", ") : "Nenhum integrante listado"}
+        </div>
+        <div class="detalhe-box" style="margin-bottom:14px">
+            <strong>Descrição</strong>
+            <p style="margin-top:4px;white-space:pre-line">${escapar(p.descricao || "Sem descrição cadastrada.")}</p>
+        </div>
+
+        <!-- SITUAÇÃO DA ENTREGA -->
+        <div class="detalhe-box" style="margin-bottom:14px;background:${statusEntrega === "Aprovado" ? "var(--verde-claro)" : statusEntrega === "Rejeitado" ? "var(--vermelho-claro)" : "#f8fafc"}">
+            <strong>Situação da entrega</strong>
+            ${ultimaEntrega ? `
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;flex-wrap:wrap;gap:8px">
+                    <span class="status status-${statusEntrega.replace(/\s+/g, "-")}">${escapar(statusEntrega)} (v${escapar(ultimaEntrega.versao || 1)})</span>
+                    <span style="font-size:12px;color:var(--cinza)">Enviado em ${escapar(ultimaEntrega.dataEnvio)}</span>
+                </div>
+                ${statusEntrega === "Aprovado" ? `
+                    <p style="margin-top:8px;color:var(--verde)"><strong>Data da aprovação:</strong> ${escapar(ultimaEntrega.dataAvaliacao || "-")}</p>
+                    ${ultimaEntrega.orientacoes ? `<p style="margin-top:4px"><strong>Observação do professor:</strong> ${escapar(ultimaEntrega.orientacoes)}</p>` : ""}
+                ` : ""}
+                ${statusEntrega === "Rejeitado" ? `
+                    <p style="margin-top:8px;color:var(--vermelho)"><strong>Motivo da rejeição:</strong> ${escapar(ultimaEntrega.motivoRejeicao || "Não informado")}</p>
+                    ${ultimaEntrega.orientacoes ? `<p style="margin-top:4px"><strong>Orientações do professor:</strong> ${escapar(ultimaEntrega.orientacoes)}</p>` : ""}
+                ` : ""}
+            ` : '<p style="margin-top:4px;color:var(--cinza)">Nenhuma entrega realizada ainda.</p>'}
+        </div>
+
+        <!-- HISTÓRICO DE ENTREGAS -->
+        <h4 style="font-size:14px;margin-bottom:8px">Histórico de entregas (${entregasProj.length})</h4>
+        ${entregasProj.length ? entregasProj.map(ent => {
+            const st = normalizarStatusEntrega(ent.status);
+            return `
+                <div class="historico-item">
+                    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+                        <span><strong>Versão ${escapar(ent.versao || 1)}</strong> — <span class="status status-${st.replace(/\s+/g, "-")}">${escapar(st)}</span></span>
+                        <button type="button" class="arquivo-link" onclick="baixarArquivoEntrega('${escapar(ent.id)}')">${escapar(ent.arquivoNome || "Arquivo")}</button>
+                    </div>
+                    <small>Enviado por ${escapar(ent.enviadoPor || "Aluno")} em ${escapar(ent.dataEnvio || "-")}</small>
+                    ${ent.motivoRejeicao ? `<div style="font-size:12px;color:var(--vermelho);margin-top:4px"><strong>Motivo:</strong> ${escapar(ent.motivoRejeicao)}</div>` : ""}
+                    ${ent.orientacoes ? `<div style="font-size:12px;color:var(--texto-sec);margin-top:3px"><strong>Comentário do professor:</strong> ${escapar(ent.orientacoes)}</div>` : ""}
+                </div>
+            `;
+        }).join("") : '<p style="font-size:13px;color:var(--cinza);margin-bottom:12px">Nenhum arquivo enviado ainda.</p>'}
+
+        <h4 style="font-size:14px;margin:14px 0 8px">Histórico de atualizações</h4>
+        ${(p.historico && p.historico.length) ? [...p.historico].reverse().map(h => `
+            <div class="historico-item">
+                <div>${escapar(h.descricao || `${h.anterior} → ${h.novo}`)}</div>
+                <small>${escapar(h.data)}</small>
+            </div>
+        `).join("") : '<p style="font-size:13px;color:var(--cinza)">Sem atualizações registradas.</p>'}
+
+        <div class="modal-acoes">
+            ${(!ultimaEntrega || statusEntrega === "Rejeitado") ? `
+                <button class="btn btn-azul" onclick="abrirModalEntrega('${escapar(p.id)}')">
+                    ${statusEntrega === "Rejeitado" ? "Enviar versão corrigida" : "Enviar Projeto"}
+                </button>
+            ` : ""}
+            <button class="btn btn-cinza" onclick="fecharModal()">Fechar</button>
+        </div>
+    `;
+    document.getElementById("modal").classList.add("aberto");
+}
+
+function fecharModal() {
+    document.getElementById("modal").classList.remove("aberto");
+}
+
+document.getElementById("modal").addEventListener("click", e => {
+    if (e.target.id === "modal") fecharModal();
+});
+
+// ==========================================
+// 4. RENDERIZAÇÃO DA ÁREA DO ALUNO
+// ==========================================
+
+function iniciarAreaAluno() {
+    document.getElementById("telaLogin").style.display = "none";
+    document.getElementById("appContainer").style.display = "block";
+
+    document.getElementById("headerNomeAluno").textContent = alunoLogado.nome;
+    document.getElementById("headerMatriculaAluno").textContent =
+        alunoLogado.matricula ? `Matrícula: ${alunoLogado.matricula}` : "Estudante";
+    document.getElementById("headerAvatar").textContent = iniciais(alunoLogado.nome);
+    document.getElementById("boasVindasTitulo").textContent = `Olá, ${alunoLogado.nome}!`;
+
+    renderizarTudo();
+    verificarNotificacoesAvaliacao();
+}
+
+function obterDadosDoAluno() {
+    const dados = obterDadosSistema();
+    const minhasEquipes = dados.equipes.filter(e =>
+        Array.isArray(e.alunos) && e.alunos.some(id => String(id) === String(alunoLogado.id))
+    );
+    const idsEquipes = minhasEquipes.map(e => String(e.id));
+    const meusProjetos = dados.projetos.filter(p => idsEquipes.includes(String(p.equipe)));
+
+    return { ...dados, minhasEquipes, meusProjetos };
+}
+
+function verificarNotificacoesAvaliacao() {
+    const ctx = obterDadosDoAluno();
+    const idsProjetos = ctx.meusProjetos.map(p => String(p.id));
+    const minhasEntregas = ctx.entregas.filter(e => idsProjetos.includes(String(e.projetoId)));
+
+    minhasEntregas.forEach(ent => {
+        const st = normalizarStatusEntrega(ent.status);
+        if (st === "Aprovado" || st === "Rejeitado") {
+            const chaveVisto = `eduprojetos_notif_${alunoLogado.id}_${ent.id}_${st}`;
+            if (!localStorage.getItem(chaveVisto)) {
+                mostrarToast(
+                    st === "Aprovado"
+                        ? `Seu projeto "${ent.projetoTitulo}" (v${ent.versao || 1}) foi APROVADO!`
+                        : `Seu projeto "${ent.projetoTitulo}" (v${ent.versao || 1}) foi REJEITADO. Veja os detalhes para corrigir.`,
+                    st === "Aprovado" ? "sucesso" : "erro"
+                );
+                localStorage.setItem(chaveVisto, "1");
+            }
+        }
+    });
+}
+
+function renderizarTudo() {
+    const ctx = obterDadosDoAluno();
+
+    // KPIs
+    document.getElementById("kpiProjetos").textContent = ctx.meusProjetos.length;
+    document.getElementById("badgeMeusProjetos").textContent = ctx.meusProjetos.length;
+
+    document.getElementById("kpiEquipe").textContent =
+        ctx.minhasEquipes.length ? ctx.minhasEquipes.map(e => e.nome).join(", ") : "Sem equipe";
+
+    const orientadoresUnicos = [...new Set(ctx.meusProjetos.map(p => p.orientador).filter(Boolean))];
+    document.getElementById("kpiOrientador").textContent =
+        orientadoresUnicos.length ? orientadoresUnicos.join(", ") : "Não atribuído";
+
+    const ativos = ctx.meusProjetos.filter(p => p.status === "Em andamento" || p.status === "Em revisão").length;
+    const concluidos = ctx.meusProjetos.filter(p => p.status === "Concluído").length;
+    document.getElementById("kpiStatus").textContent =
+        ctx.meusProjetos.length ? `${ativos} ativo(s) • ${concluidos} concluído(s)` : "Nenhum projeto";
+
+    renderizarCardsProjetos("resumoInicioProjetos", ctx.meusProjetos.slice(0, 3), ctx);
+    renderizarCardsProjetos("listaMeusProjetos", ctx.meusProjetos, ctx);
+    renderizarAcompanhamento(ctx);
+    renderizarEquipe(ctx);
+    renderizarAvisos(ctx);
+}
+
+function renderizarCardsProjetos(containerId, lista, ctx) {
+    const el = document.getElementById(containerId);
+    if (!lista.length) {
+        el.innerHTML = '<div class="vazio">Você ainda não está vinculado a nenhum projeto.</div>';
+        return;
+    }
+
+    el.innerHTML = lista.map(p => {
+        const equipe = ctx.equipes.find(e => String(e.id) === String(p.equipe));
+        const membros = equipe
+            ? equipe.alunos.map(id => ctx.alunos.find(a => a.id === id)?.nome).filter(Boolean)
+            : [];
+        const ultimaEntrega = obterEntregasProjeto(p.id, ctx.entregas)[0] || null;
+        const statusEntrega = ultimaEntrega ? normalizarStatusEntrega(ultimaEntrega.status) : null;
+        const podeEntregar = !ultimaEntrega || statusEntrega === "Rejeitado";
+
+        return `
+            <div class="projeto-card">
+                <div class="projeto-card-topo">
+                    <h3>${escapar(p.titulo)}</h3>
+                    <span class="status status-${p.status.replace(/\s+/g, "-")}">${escapar(p.status)}</span>
+                </div>
+                <p class="projeto-desc">${escapar(p.descricao || "Sem descrição informada.")}</p>
+                <div class="projeto-meta">
+                    <div><strong>Área</strong>${escapar(p.area)}</div>
+                    <div><strong>Prazo</strong>${formatarData(p.dataPrevista)}</div>
+                    <div><strong>Orientador</strong>${escapar(p.orientador || "Não atribuído")}</div>
+                    <div><strong>Equipe</strong>${equipe ? escapar(equipe.nome) : "—"}</div>
+                </div>
+                <div style="font-size:12px;color:var(--cinza)">
+                    <strong>Integrantes:</strong> ${membros.length ? membros.map(escapar).join(", ") : "—"}
+                </div>
+                ${ultimaEntrega ? `
+                    <div class="entrega-banner">
+                        <span><strong>Entrega (v${escapar(ultimaEntrega.versao || 1)}):</strong></span>
+                        <span class="status status-${statusEntrega.replace(/\s+/g, "-")}">${escapar(statusEntrega)}</span>
+                    </div>
+                ` : ""}
+                <div class="projeto-acoes">
+                    <button class="btn btn-cinza" onclick="abrirDetalhesProjeto('${escapar(p.id)}')">Ver detalhes</button>
+                    ${podeEntregar ? `
+                        <button class="btn btn-azul" onclick="abrirModalEntrega('${escapar(p.id)}')">
+                            ${statusEntrega === "Rejeitado" ? "Reenviar Projeto" : "Entregar Projeto"}
+                        </button>
+                    ` : ""}
+                </div>
+            </div>
+        `;
+    }).join("");
+}
+
+function renderizarAcompanhamento(ctx) {
+    const el = document.getElementById("listaAcompanhamento");
+    if (!ctx.meusProjetos.length) {
+        el.innerHTML = '<div class="vazio">Nenhum projeto para acompanhar no momento.</div>';
+        return;
+    }
+
+    const ordemEtapas = ["Rascunho", "Em andamento", "Em revisão", "Concluído"];
+
+    el.innerHTML = ctx.meusProjetos.map(p => {
+        const idxAtual = ordemEtapas.indexOf(p.status);
+        const cancelado = p.status === "Cancelado";
+        const dias = diasAtePrazo(p.dataPrevista);
+        let textoPrazo = formatarData(p.dataPrevista);
+        if (dias !== null && p.status !== "Concluído" && !cancelado) {
+            textoPrazo += dias < 0 ? ` (Atrasado há ${Math.abs(dias)} dia(s))` :
+                          dias === 0 ? " (Entrega hoje)" : ` (Faltam ${dias} dia(s))`;
+        }
+
+        const ultimaEntrega = obterEntregasProjeto(p.id, ctx.entregas)[0] || null;
+        const statusEntrega = ultimaEntrega ? normalizarStatusEntrega(ultimaEntrega.status) : null;
+
+        return `
+            <div class="painel" style="background:#fafcff">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+                    <h3 style="color:var(--azul-escuro)">${escapar(p.titulo)}</h3>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap">
+                        <span class="status status-${p.status.replace(/\s+/g, "-")}">${escapar(p.status)}</span>
+                        ${statusEntrega ? `<span class="status status-${statusEntrega.replace(/\s+/g, "-")}">Entrega: ${escapar(statusEntrega)}</span>` : ""}
+                    </div>
+                </div>
+
+                <div class="etapas">
+                    ${cancelado
+                        ? '<div class="etapa cancelada">Projeto Cancelado</div>'
+                        : ordemEtapas.map((etapa, i) => {
+                            const cls = i < idxAtual ? "concluida" : i === idxAtual ? "atual" : "";
+                            return `<div class="etapa ${cls}">${etapa}</div>`;
+                        }).join("")
+                    }
+                </div>
+
+                <div class="detalhe-grid">
+                    <div class="detalhe-box"><strong>Data de início</strong>${formatarData(p.inicio)}</div>
+                    <div class="detalhe-box"><strong>Prazo de entrega</strong>${escapar(textoPrazo)}</div>
+                </div>
+
+                <h4 style="font-size:13px;margin:10px 0 6px;color:var(--texto-sec)">Histórico de atualizações</h4>
+                ${(p.historico && p.historico.length) ? [...p.historico].reverse().map(h => `
+                    <div class="historico-item">
+                        <div>${escapar(h.descricao || `${h.anterior} → ${h.novo}`)}</div>
+                        <small>${escapar(h.data)}</small>
+                    </div>
+                `).join("") : '<p style="font-size:13px;color:var(--cinza)">Nenhuma atualização registrada.</p>'}
+            </div>
+        `;
+    }).join("");
+}
+
+function renderizarEquipe(ctx) {
+    const el = document.getElementById("conteudoEquipe");
+    if (!ctx.minhasEquipes.length) {
+        el.innerHTML = '<div class="vazio">Você ainda não foi adicionado a nenhuma equipe.</div>';
+        return;
+    }
+
+    el.innerHTML = ctx.minhasEquipes.map(eq => {
+        const projetosEquipe = ctx.meusProjetos.filter(p => String(p.equipe) === String(eq.id));
+        const orientadores = [...new Set(projetosEquipe.map(p => p.orientador).filter(Boolean))];
+        const membros = eq.alunos.map(id => ctx.alunos.find(a => a.id === id)).filter(Boolean);
+
+        return `
+            <div style="margin-bottom:20px">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">
+                    <h3 style="color:var(--azul-escuro)">${escapar(eq.nome)}</h3>
+                    <span style="font-size:13px;color:var(--cinza)">
+                        <strong>Orientador(es):</strong> ${orientadores.length ? orientadores.map(escapar).join(", ") : "Não atribuído"}
+                    </span>
+                </div>
+
+                ${membros.map(m => {
+                    const ehVoce = String(m.id) === String(alunoLogado.id);
+                    const ehLider = eq.lider && String(eq.lider) === String(m.id);
+                    return `
+                        <div class="membro-card">
+                            <div class="membro-info">
+                                <div class="avatar">${iniciais(m.nome)}</div>
+                                <div>
+                                    <strong style="font-size:14px">${escapar(m.nome)}</strong>
+                                    <div style="font-size:12px;color:var(--cinza)">${m.matricula ? `Matrícula: ${escapar(m.matricula)}` : "Integrante da equipe"}</div>
+                                </div>
+                            </div>
+                            <div style="display:flex;gap:6px">
+                                ${ehLider ? '<span class="tag-lider">Líder</span>' : ""}
+                                ${ehVoce ? '<span class="tag-voce">Você</span>' : ""}
+                            </div>
+                        </div>
+                    `;
+                }).join("")}
+            </div>
+        `;
+    }).join("");
+}
+
+function renderizarAvisos(ctx) {
+    const el = document.getElementById("listaAvisos");
+    const avisos = [];
+
+    // 1. Notificações de avaliação das entregas do aluno
+    const idsProjetos = ctx.meusProjetos.map(p => String(p.id));
+    ctx.entregas
+        .filter(e => idsProjetos.includes(String(e.projetoId)))
+        .sort((a, b) => Number(b.id || 0) - Number(a.id || 0))
+        .forEach(ent => {
+            const st = normalizarStatusEntrega(ent.status);
+            if (st === "Aprovado") {
+                avisos.push({
+                    tipo: "sucesso",
+                    titulo: `Entrega aprovada: ${ent.projetoTitulo} (v${ent.versao || 1})`,
+                    texto: ent.orientacoes || "Seu projeto foi aprovado pelo professor!",
+                    data: `Aprovado em ${ent.dataAvaliacao || ent.dataEnvio}`
+                });
+            } else if (st === "Rejeitado") {
+                avisos.push({
+                    tipo: "urgente",
+                    titulo: `Entrega rejeitada: ${ent.projetoTitulo} (v${ent.versao || 1})`,
+                    texto: `Motivo: ${ent.motivoRejeicao || "-"}${ent.orientacoes ? ` | Orientações: ${ent.orientacoes}` : ""}`,
+                    data: `Avaliado em ${ent.dataAvaliacao || ent.dataEnvio}`
+                });
+            }
+        });
+
+    // 2. Avisos automáticos de prazos próximos ou atrasados
+    ctx.meusProjetos.forEach(p => {
+        if (p.status === "Concluído" || p.status === "Cancelado") return;
+        const dias = diasAtePrazo(p.dataPrevista);
+        if (dias !== null && dias < 0) {
+            avisos.push({
+                tipo: "urgente",
+                titulo: `Prazo vencido: ${p.titulo}`,
+                texto: `A entrega estava prevista para ${formatarData(p.dataPrevista)} (${Math.abs(dias)} dia(s) de atraso). Converse com seu orientador.`,
+                data: "Alerta automático de prazo"
+            });
+        } else if (dias !== null && dias <= 7) {
+            avisos.push({
+                tipo: "alerta",
+                titulo: `Prazo próximo: ${p.titulo}`,
+                texto: dias === 0
+                    ? "A entrega deste projeto está prevista para hoje!"
+                    : `Faltam apenas ${dias} dia(s) para o prazo previsto (${formatarData(p.dataPrevista)}).`,
+                data: "Alerta automático de prazo"
+            });
+        }
+    });
+
+    // 3. Comunicados cadastrados por professores (se existirem no storage)
+    ctx.avisosProfessores.forEach(av => {
+        avisos.push({
+            tipo: "normal",
+            titulo: av.titulo || "Comunicado da coordenação",
+            texto: av.mensagem || "",
+            data: `${av.autor || "Professor"} • ${av.data || ""}`
+        });
+    });
+
+    // 4. Atualizações recentes dos projetos do aluno
+    ctx.meusProjetos.forEach(p => {
+        const ultimo = (p.historico || [])[p.historico.length - 1];
+        if (ultimo) {
+            avisos.push({
+                tipo: "normal",
+                titulo: `Atualização em "${p.titulo}"`,
+                texto: ultimo.descricao || `Status alterado de ${ultimo.anterior} para ${ultimo.novo}.`,
+                data: ultimo.data || ""
+            });
+        }
+    });
+
+    document.getElementById("badgeAvisos").textContent = avisos.length;
+
+    if (!avisos.length) {
+        el.innerHTML = '<div class="vazio">Nenhum aviso ou alerta no momento.</div>';
+        return;
+    }
+
+    el.innerHTML = avisos.map(a => `
+        <div class="aviso-card ${a.tipo}">
+            <h4>${escapar(a.titulo)}</h4>
+            <p>${escapar(a.texto)}</p>
+            <small>${escapar(a.data)}</small>
+        </div>
+    `).join("");
+}
+
+// Atualiza automaticamente se o professor aprovar/rejeitar em outra aba
+window.addEventListener("storage", e => {
+    if (alunoLogado && (e.key === "entregas" || e.key === "projetos" || e.key === "avisos")) {
+        renderizarTudo();
+        verificarNotificacoesAvaliacao();
+    }
+});
+
+// ==========================================
+// 5. INICIALIZAÇÃO
+// ==========================================
+verificarSessao();
+</script>
+</body>
+</html>
